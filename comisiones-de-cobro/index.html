@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de comisiones de Mercado Pago y tarjetas | CalculadorasPyme</title>
+<meta name="description" content="Calculá cuánto te queda de una venta después de la comisión de Mercado Pago o de la tarjeta, con IVA y retenciones. Y cuánto cobrar para recibir lo que querés.">
+<link rel="canonical" href="https://calculadoraspyme.com/comisiones-de-cobro/">
+<meta property="og:title" content="Calculadora de comisiones de Mercado Pago y tarjetas | CalculadorasPyme">
+<meta property="og:description" content="Calculá cuánto te queda de una venta después de la comisión de Mercado Pago o de la tarjeta, con IVA y retenciones. Y cuánto cobrar para recibir lo que querés.">
+<meta property="og:url" content="https://calculadoraspyme.com/comisiones-de-cobro/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg width='30' height='30' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'><rect width='64' height='64' rx='14' fill='%231d4ed8'/><rect x='16' y='13' width='32' height='38' rx='5' fill='%23fff'/><rect x='21' y='18' width='22' height='8' rx='2' fill='%23f97316'/><g fill='%231d4ed8'><circle cx='24' cy='33' r='2.6'/><circle cx='32' cy='33' r='2.6'/><circle cx='40' cy='33' r='2.6'/><circle cx='24' cy='42' r='2.6'/><circle cx='32' cy='42' r='2.6'/><circle cx='40' cy='42' r='2.6'/></g></svg>">
+<link rel="stylesheet" href="/assets/estilo.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de comisiones de Mercado Pago y tarjetas", "url": "https://calculadoraspyme.com/comisiones-de-cobro/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "es-AR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ARS"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué no alcanza con sumar el porcentaje de comisión al precio?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la comisión se cobra sobre el precio final, que ya incluye lo que sumaste. Si querés recibir $10.000 y la comisión total es del 10 %, tenés que cobrar $11.111, no $11.000."}}, {"@type": "Question", "name": "¿Qué comisión cobra Mercado Pago?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del medio de pago, del plazo en que querés el dinero y de las cuotas, y cambia con el tiempo. Revisá la comisión vigente en la sección de costos de tu cuenta y cargala en la calculadora."}}, {"@type": "Question", "name": "¿El IVA de la comisión lo pago siempre?", "acceptedAnswer": {"@type": "Answer", "text": "En general las plataformas facturan su comisión con IVA. Si sos responsable inscripto, ese IVA lo podés computar como crédito fiscal; si sos monotributista, es un costo más."}}]}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4ed8"/><rect x="16" y="13" width="32" height="38" rx="5" fill="#fff"/><rect x="21" y="18" width="22" height="8" rx="2" fill="#f97316"/><g fill="#1d4ed8"><circle cx="24" cy="33" r="2.6"/><circle cx="32" cy="33" r="2.6"/><circle cx="40" cy="33" r="2.6"/><circle cx="24" cy="42" r="2.6"/><circle cx="32" cy="42" r="2.6"/><circle cx="40" cy="42" r="2.6"/></g></svg><span>Calculadoras<b>Pyme</b></span></a>
+  <nav><a href="/precio-de-venta/">Precio de venta</a><a href="/cuanto-cobrar-por-hora/">Por hora</a><a href="/actualizar-precios-por-inflacion/">Inflación</a><a href="/comisiones-de-cobro/">Comisiones</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div class="migas"><a href="/">Inicio</a> › Calculadora de comisiones de Mercado Pago y tarjetas</div>
+  <h1>Calculadora de comisiones de Mercado Pago y tarjetas</h1>
+  <p class="bajada">Mirá cuánto te queda de una venta después de comisiones e IVA, o cuánto cobrar para recibir el monto que necesitás.</p>
+</div></section>
+<div class="wrap">
+  <div class="calc">
+    <form class="panel" id="f" novalidate>
+      <h2>Tus datos</h2>
+      <div class="campo"><label>¿Qué querés calcular?</label><div class="opciones">
+        <label><input type="radio" name="sentido" value="recibo" checked> Cuánto me queda de una venta</label>
+        <label><input type="radio" name="sentido" value="cobrar"> Cuánto cobrar para recibir un monto</label></div></div>
+      <div class="campo"><label for="monto">Monto</label><div class="entrada"><span>$</span><input id="monto" name="monto" inputmode="decimal" value="50000" autocomplete="off"></div><small>El precio que cobrás, o lo que querés que te quede, según lo que elegiste arriba.</small></div>
+      <div class="campo"><label for="comision">Comisión del medio de cobro</label><div class="entrada"><input id="comision" name="comision" inputmode="decimal" value="6" autocomplete="off"><span>%</span></div><small>Fijate la comisión vigente en tu cuenta: depende del medio, del plazo de acreditación y de las cuotas.</small></div>
+      <div class="campo"><label><input type="checkbox" name="ivacom" id="ivacom" checked style="accent-color:#1d4ed8"> Sumar IVA (21 %) sobre la comisión</label>
+        <small>Las plataformas suelen cobrar IVA sobre su comisión.</small></div>
+      <div class="campo"><label for="otros">Retenciones u otros cargos</label><div class="entrada"><input id="otros" name="otros" inputmode="decimal" value="0" autocomplete="off"><span>%</span></div><small>Retenciones de impuestos o el costo de ofrecer cuotas, si los tenés.</small></div>
+    </form>
+    <div class="panel resultado" aria-live="polite">
+      <h2 id="r_titulo">Te queda</h2>
+      <div class="grande" id="r_principal">—</div>
+      <p class="grande-sub" id="r_sub">—</p>
+      <div class="filas">
+        <div class="fila"><span>Precio cobrado</span><span id="r_cobrado">—</span></div>
+        <div class="fila"><span>Comisión</span><span id="r_com">—</span></div>
+        <div class="fila"><span>IVA sobre la comisión</span><span id="r_ivac">—</span></div>
+        <div class="fila"><span>Retenciones y otros</span><span id="r_otros">—</span></div>
+        <div class="fila"><span><b>Te queda</b></span><span id="r_neto"><b>—</b></span></div>
+        <div class="fila"><span>Descuento total</span><span id="r_total">—</span></div>
+      </div>
+      <div class="botones"><button class="btn sec" type="button" id="compartir">Copiar link con este cálculo</button></div>
+    </div>
+  </div>
+  <article class="texto">
+    <h2>Cómo se calcula</h2>
+    <p>Sumamos la comisión, el IVA sobre la comisión y los demás cargos para obtener el descuento total, y lo aplicamos sobre el precio cobrado.</p>
+    <p class="formula">Te queda = cobrado × (1 − comisión × (1 + IVA) − otros)<br>Cobrar = lo que querés recibir ÷ (1 − comisión × (1 + IVA) − otros)</p>
+    <h2>Un ejemplo</h2>
+    <p>Vendés algo a $50.000 y tu medio de cobro te descuenta un 6 % más IVA. Te quedan $46.370. Si querés que te queden $50.000 limpios, tenés que cobrar $53.914.</p>
+<h2>Preguntas frecuentes</h2><h3>¿Por qué no alcanza con sumar el porcentaje de comisión al precio?</h3><p>Porque la comisión se cobra sobre el precio final, que ya incluye lo que sumaste. Si querés recibir $10.000 y la comisión total es del 10 %, tenés que cobrar $11.111, no $11.000.</p><h3>¿Qué comisión cobra Mercado Pago?</h3><p>Depende del medio de pago, del plazo en que querés el dinero y de las cuotas, y cambia con el tiempo. Revisá la comisión vigente en la sección de costos de tu cuenta y cargala en la calculadora.</p><h3>¿El IVA de la comisión lo pago siempre?</h3><p>En general las plataformas facturan su comisión con IVA. Si sos responsable inscripto, ese IVA lo podés computar como crédito fiscal; si sos monotributista, es un costo más.</p>
+  </article>
+  <div class="cta"><p><strong>¿Querés esto en una planilla para tu negocio?</strong>Armamos planillas de costos, precios y stock a medida, listas para usar en Excel o Google Sheets.</p>
+<a class="btn" href="https://wa.me/5492617624783?text=Hola%2C%20vengo%20de%20CalculadorasPyme%20y%20quiero%20una%20planilla%20a%20medida" target="_blank" rel="noopener">Pedir mi planilla</a></div>
+</div>
+</main>
+<footer><div class="wrap">
+  <span>CalculadorasPyme · herramientas gratis para emprendedores y pymes de Argentina</span>
+  <span>Hecho por <a href="https://pmrstudio.site" target="_blank" rel="noopener">PMR-Studio</a> · Los resultados son orientativos.</span>
+</div></footer>
+<script src="/assets/calc.js?v=1"></script>
+<script>
+
+CP.enlazar(CP.$('f'), () => {
+  const sentido = CP.radio('sentido'), m = CP.val('monto'), c = CP.val('comision') / 100, o = (CP.val('otros') || 0) / 100;
+  const iva = CP.$('ivacom').checked ? 0.21 : 0;
+  const tasa = c * (1 + iva) + o;
+  const poner = (id, v) => CP.$(id).textContent = v;
+  const ids = ['r_principal','r_cobrado','r_com','r_ivac','r_otros','r_neto','r_total'];
+  if (!(m > 0) || !(tasa >= 0) || tasa >= 1) { ids.forEach(i => poner(i, '—')); poner('r_sub', 'Revisá los datos'); return; }
+  const cobrado = sentido === 'recibo' ? m : m / (1 - tasa);
+  const com = cobrado * c, ivac = com * iva, otros = cobrado * o, neto = cobrado - com - ivac - otros;
+  poner('r_titulo', sentido === 'recibo' ? 'Te queda' : 'Tenés que cobrar');
+  poner('r_principal', CP.pesos(sentido === 'recibo' ? neto : cobrado));
+  poner('r_sub', sentido === 'recibo' ? 'De una venta de ' + CP.pesos(cobrado) : 'Para que te queden ' + CP.pesos(neto));
+  poner('r_cobrado', CP.pesos(cobrado)); poner('r_com', CP.pesos(com)); poner('r_ivac', CP.pesos(ivac));
+  poner('r_otros', CP.pesos(otros)); poner('r_neto', CP.pesos(neto)); poner('r_total', CP.pct(tasa * 100));
+});
+
+CP.compartir(CP.$('compartir'));
+</script>
+</body>
+</html>

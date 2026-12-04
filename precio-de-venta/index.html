@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de precio de venta y margen de ganancia | CalculadorasPyme</title>
+<meta name="description" content="Calculá el precio de venta de tu producto a partir del costo y el margen que querés ganar. Con IVA, comisiones de Mercado Pago y redondeo. Gratis.">
+<link rel="canonical" href="https://calculadoraspyme.com/precio-de-venta/">
+<meta property="og:title" content="Calculadora de precio de venta y margen de ganancia | CalculadorasPyme">
+<meta property="og:description" content="Calculá el precio de venta de tu producto a partir del costo y el margen que querés ganar. Con IVA, comisiones de Mercado Pago y redondeo. Gratis.">
+<meta property="og:url" content="https://calculadoraspyme.com/precio-de-venta/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg width='30' height='30' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'><rect width='64' height='64' rx='14' fill='%231d4ed8'/><rect x='16' y='13' width='32' height='38' rx='5' fill='%23fff'/><rect x='21' y='18' width='22' height='8' rx='2' fill='%23f97316'/><g fill='%231d4ed8'><circle cx='24' cy='33' r='2.6'/><circle cx='32' cy='33' r='2.6'/><circle cx='40' cy='33' r='2.6'/><circle cx='24' cy='42' r='2.6'/><circle cx='32' cy='42' r='2.6'/><circle cx='40' cy='42' r='2.6'/></g></svg>">
+<link rel="stylesheet" href="/assets/estilo.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de precio de venta", "url": "https://calculadoraspyme.com/precio-de-venta/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "es-AR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ARS"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre margen y recargo?", "acceptedAnswer": {"@type": "Answer", "text": "El recargo se calcula sobre el costo y el margen sobre el precio de venta. Si algo te cuesta $100 y le sumás un 30 % de recargo, lo vendés a $130 y tu margen es del 23 %. Para tener un margen del 30 % tenés que venderlo a $142,86."}}, {"@type": "Question", "name": "¿El monotributista tiene que sumar IVA?", "acceptedAnswer": {"@type": "Answer", "text": "No. El monotributista no discrimina IVA en sus facturas: el precio que cobra es el precio final. Por eso, si sos monotributista, elegí la primera opción en el campo IVA."}}, {"@type": "Question", "name": "¿Por qué conviene incluir la comisión de cobro?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la comisión se descuenta del precio final. Si no la tenés en cuenta, la ganancia que creés tener se achica cada vez que te pagan con tarjeta o con una app."}}]}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4ed8"/><rect x="16" y="13" width="32" height="38" rx="5" fill="#fff"/><rect x="21" y="18" width="22" height="8" rx="2" fill="#f97316"/><g fill="#1d4ed8"><circle cx="24" cy="33" r="2.6"/><circle cx="32" cy="33" r="2.6"/><circle cx="40" cy="33" r="2.6"/><circle cx="24" cy="42" r="2.6"/><circle cx="32" cy="42" r="2.6"/><circle cx="40" cy="42" r="2.6"/></g></svg><span>Calculadoras<b>Pyme</b></span></a>
+  <nav><a href="/precio-de-venta/">Precio de venta</a><a href="/cuanto-cobrar-por-hora/">Por hora</a><a href="/actualizar-precios-por-inflacion/">Inflación</a><a href="/comisiones-de-cobro/">Comisiones</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div class="migas"><a href="/">Inicio</a> › Calculadora de precio de venta</div>
+  <h1>Calculadora de precio de venta</h1>
+  <p class="bajada">Poné tu costo y la ganancia que querés: te decimos cuánto cobrar, con IVA y comisiones incluidas.</p>
+</div></section>
+<div class="wrap">
+  <div class="calc">
+    <form class="panel" id="f" novalidate>
+      <h2>Tus datos</h2>
+      <div class="campo"><label for="costo">Costo por unidad</label><div class="entrada"><span>$</span><input id="costo" name="costo" inputmode="decimal" value="10000" autocomplete="off"></div><small>Todo lo que te cuesta hacer o comprar una unidad: materia prima, envase, flete.</small></div>
+      <div class="campo"><label>¿Cómo querés calcular la ganancia?</label><div class="opciones">
+        <label><input type="radio" name="modo" value="margen" checked> Margen sobre el precio</label>
+        <label><input type="radio" name="modo" value="recargo"> Recargo sobre el costo</label></div>
+        <small>Un 30 % de margen no es lo mismo que un 30 % de recargo. Abajo te explicamos la diferencia.</small></div>
+      <div class="campo"><label for="ganancia">Ganancia que querés</label><div class="entrada"><input id="ganancia" name="ganancia" inputmode="decimal" value="30" autocomplete="off"><span>%</span></div></div>
+      <div class="campo"><label for="iva">IVA</label><div class="entrada"><select id="iva" name="iva">
+        <option value="0">Soy monotributista (no discrimino IVA)</option><option value="21">Responsable inscripto · 21 %</option><option value="10.5">Responsable inscripto · 10,5 %</option></select></div></div>
+      <div class="campo"><label for="comision">Comisión de cobro (opcional)</label><div class="entrada"><input id="comision" name="comision" inputmode="decimal" value="0" autocomplete="off"><span>%</span></div><small>Si cobrás con Mercado Pago, tarjeta o una app de delivery, poné la comisión que te cobran.</small></div>
+      <div class="campo"><label for="redondeo">Redondear el precio final</label><div class="entrada"><select id="redondeo" name="redondeo">
+        <option value="0">No redondear</option><option value="10">A los $10</option><option value="100" selected>A los $100</option><option value="1000">A los $1.000</option></select></div></div>
+    </form>
+    <div class="panel resultado" aria-live="polite">
+      <h2>Precio de venta</h2>
+      <div class="grande" id="r_precio">—</div>
+      <p class="grande-sub" id="r_sub">Lo que paga tu cliente</p>
+      <div class="filas">
+        <div class="fila"><span>Precio sin IVA</span><span id="r_neto">—</span></div>
+        <div class="fila"><span>IVA</span><span id="r_iva">—</span></div>
+        <div class="fila"><span>Comisión de cobro</span><span id="r_com">—</span></div>
+        <div class="fila"><span>Tu costo</span><span id="r_costo">—</span></div>
+        <div class="fila"><span><b>Ganancia por unidad</b></span><span id="r_gan"><b>—</b></span></div>
+        <div class="fila"><span>Margen sobre el precio</span><span id="r_margen">—</span></div>
+        <div class="fila"><span>Recargo sobre el costo</span><span id="r_recargo">—</span></div>
+      </div>
+      <div class="aviso" id="r_aviso" hidden></div>
+      <div class="botones"><button class="btn sec" type="button" id="compartir">Copiar link con este cálculo</button></div>
+    </div>
+  </div>
+  <article class="texto">
+    <h2>Cómo se calcula el precio de venta</h2>
+    <p>La calculadora busca el precio que, después de pagar el IVA (si corresponde) y la comisión del medio de cobro, te deja exactamente la ganancia que pediste.</p>
+    <p class="formula">Con margen: precio sin IVA = costo ÷ (1 − margen − comisión × (1 + IVA))<br>Con recargo: precio sin IVA = costo × (1 + recargo) ÷ (1 − comisión × (1 + IVA))</p>
+    <h2>Un ejemplo</h2>
+    <p>Hacés velas que te cuestan $4.000 cada una, querés un margen del 35 % y cobrás con una plataforma que te cobra un 6 %. El precio que cubre todo es de unos $6.780 (redondeado, $6.800). Si hubieras sumado un 35 % al costo, cobrarías $5.400 y, después de la comisión, tu margen real sería de apenas el 20 %.</p>
+<h2>Preguntas frecuentes</h2><h3>¿Qué diferencia hay entre margen y recargo?</h3><p>El recargo se calcula sobre el costo y el margen sobre el precio de venta. Si algo te cuesta $100 y le sumás un 30 % de recargo, lo vendés a $130 y tu margen es del 23 %. Para tener un margen del 30 % tenés que venderlo a $142,86.</p><h3>¿El monotributista tiene que sumar IVA?</h3><p>No. El monotributista no discrimina IVA en sus facturas: el precio que cobra es el precio final. Por eso, si sos monotributista, elegí la primera opción en el campo IVA.</p><h3>¿Por qué conviene incluir la comisión de cobro?</h3><p>Porque la comisión se descuenta del precio final. Si no la tenés en cuenta, la ganancia que creés tener se achica cada vez que te pagan con tarjeta o con una app.</p>
+  </article>
+  <div class="cta"><p><strong>¿Querés esto en una planilla para tu negocio?</strong>Armamos planillas de costos, precios y stock a medida, listas para usar en Excel o Google Sheets.</p>
+<a class="btn" href="https://wa.me/5492617624783?text=Hola%2C%20vengo%20de%20CalculadorasPyme%20y%20quiero%20una%20planilla%20a%20medida" target="_blank" rel="noopener">Pedir mi planilla</a></div>
+</div>
+</main>
+<footer><div class="wrap">
+  <span>CalculadorasPyme · herramientas gratis para emprendedores y pymes de Argentina</span>
+  <span>Hecho por <a href="https://pmrstudio.site" target="_blank" rel="noopener">PMR-Studio</a> · Los resultados son orientativos.</span>
+</div></footer>
+<script src="/assets/calc.js?v=1"></script>
+<script>
+
+CP.enlazar(CP.$('f'), () => {
+  const costo = CP.val('costo'), g = CP.val('ganancia') / 100, t = CP.val('iva') / 100, c = (CP.val('comision') || 0) / 100;
+  const red = CP.val('redondeo'), modo = CP.radio('modo');
+  const aviso = CP.$('r_aviso'); aviso.hidden = true; aviso.className = 'aviso';
+  const poner = (id, v) => CP.$(id).textContent = v;
+  if (!(costo > 0) || !(g >= 0)) { ['r_precio','r_neto','r_iva','r_com','r_costo','r_gan','r_margen','r_recargo'].forEach(i => poner(i, '—')); return; }
+  // Precio sin IVA (Pn) tal que, después de pagar la comisión sobre el precio final, quede la ganancia pedida.
+  let den = modo === 'margen' ? 1 - g - c * (1 + t) : 1 - c * (1 + t);
+  if (den <= 0) {
+    ['r_precio','r_neto','r_iva','r_com','r_costo','r_gan','r_margen','r_recargo'].forEach(i => poner(i, '—'));
+    aviso.hidden = false; aviso.className = 'aviso mal';
+    aviso.textContent = 'Con ese margen y esa comisión no hay precio posible: la suma se come todo el precio. Bajá el margen.';
+    return;
+  }
+  let neto = modo === 'margen' ? costo / den : costo * (1 + g) / den;
+  let final = neto * (1 + t);
+  if (red > 0) { final = Math.ceil(final / red) * red; neto = final / (1 + t); }
+  const iva = final - neto, com = final * c, gan = neto - costo - com;
+  poner('r_precio', CP.pesos(final));
+  poner('r_sub', t > 0 ? 'Lo que paga tu cliente, con IVA incluido' : 'Lo que paga tu cliente');
+  poner('r_neto', CP.pesos(neto)); poner('r_iva', CP.pesos(iva)); poner('r_com', CP.pesos(com));
+  poner('r_costo', CP.pesos(costo)); poner('r_gan', CP.pesos(gan));
+  poner('r_margen', CP.pct(gan / neto * 100)); poner('r_recargo', CP.pct(gan / costo * 100));
+  if (red > 0) { aviso.hidden = false; aviso.textContent = 'El precio está redondeado hacia arriba, así que la ganancia real queda un poco por encima de lo que pediste.'; }
+});
+
+CP.compartir(CP.$('compartir'));
+</script>
+</body>
+</html>

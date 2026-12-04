@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora para actualizar precios por inflación | CalculadorasPyme</title>
+<meta name="description" content="Actualizá un precio o una lista de precios por inflación mensual o acumulada. Ideal para comercios, oficios y servicios en Argentina. Gratis.">
+<link rel="canonical" href="https://calculadoraspyme.com/actualizar-precios-por-inflacion/">
+<meta property="og:title" content="Calculadora para actualizar precios por inflación | CalculadorasPyme">
+<meta property="og:description" content="Actualizá un precio o una lista de precios por inflación mensual o acumulada. Ideal para comercios, oficios y servicios en Argentina. Gratis.">
+<meta property="og:url" content="https://calculadoraspyme.com/actualizar-precios-por-inflacion/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg width='30' height='30' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'><rect width='64' height='64' rx='14' fill='%231d4ed8'/><rect x='16' y='13' width='32' height='38' rx='5' fill='%23fff'/><rect x='21' y='18' width='22' height='8' rx='2' fill='%23f97316'/><g fill='%231d4ed8'><circle cx='24' cy='33' r='2.6'/><circle cx='32' cy='33' r='2.6'/><circle cx='40' cy='33' r='2.6'/><circle cx='24' cy='42' r='2.6'/><circle cx='32' cy='42' r='2.6'/><circle cx='40' cy='42' r='2.6'/></g></svg>">
+<link rel="stylesheet" href="/assets/estilo.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Actualizar precios por inflación", "url": "https://calculadoraspyme.com/actualizar-precios-por-inflacion/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "es-AR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ARS"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué no alcanza con sumar el porcentaje de cada mes?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la inflación es compuesta: cada mes aumenta sobre el precio ya aumentado. Seis meses al 3 % no son un 18 %, son un 19,4 %."}}, {"@type": "Question", "name": "¿De dónde saco el dato de inflación?", "acceptedAnswer": {"@type": "Answer", "text": "El INDEC publica todos los meses el índice de precios al consumidor (IPC). También podés usar el aumento real de tus proveedores, que muchas veces es el dato más útil para tu rubro."}}, {"@type": "Question", "name": "¿Tengo que trasladar toda la inflación al precio?", "acceptedAnswer": {"@type": "Answer", "text": "No necesariamente. La calculadora te dice cuánto tendría que valer tu precio para mantener su valor; después decidís cuánto trasladar según tu competencia y tus costos."}}]}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4ed8"/><rect x="16" y="13" width="32" height="38" rx="5" fill="#fff"/><rect x="21" y="18" width="22" height="8" rx="2" fill="#f97316"/><g fill="#1d4ed8"><circle cx="24" cy="33" r="2.6"/><circle cx="32" cy="33" r="2.6"/><circle cx="40" cy="33" r="2.6"/><circle cx="24" cy="42" r="2.6"/><circle cx="32" cy="42" r="2.6"/><circle cx="40" cy="42" r="2.6"/></g></svg><span>Calculadoras<b>Pyme</b></span></a>
+  <nav><a href="/precio-de-venta/">Precio de venta</a><a href="/cuanto-cobrar-por-hora/">Por hora</a><a href="/actualizar-precios-por-inflacion/">Inflación</a><a href="/comisiones-de-cobro/">Comisiones</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div class="migas"><a href="/">Inicio</a> › Actualizar precios por inflación</div>
+  <h1>Actualizar precios por inflación</h1>
+  <p class="bajada">Llevá tus precios viejos a valores de hoy. Funciona con un precio o con tu lista entera.</p>
+</div></section>
+<div class="wrap">
+  <div class="calc">
+    <form class="panel" id="f" novalidate>
+      <h2>Tus datos</h2>
+      <div class="campo"><label for="precio">Precio viejo</label><div class="entrada"><span>$</span><input id="precio" name="precio" inputmode="decimal" value="25000" autocomplete="off"></div></div>
+      <div class="campo"><label>¿Qué dato de inflación tenés?</label><div class="opciones">
+        <label><input type="radio" name="tipo" value="mensual" checked> Un % por mes</label>
+        <label><input type="radio" name="tipo" value="acumulada"> El % acumulado total</label></div></div>
+      <div class="campo"><label for="inflacion">Inflación</label><div class="entrada"><input id="inflacion" name="inflacion" inputmode="decimal" value="3" autocomplete="off"><span>%</span></div><small>Podés consultar el índice de precios oficial en el INDEC o usar tu propia estimación.</small></div>
+      <div class="campo"><label for="meses">Cantidad de meses desde el último aumento</label><div class="entrada"><input id="meses" name="meses" inputmode="numeric" value="6" autocomplete="off"><span>meses</span></div></div>
+      <div class="campo"><label for="lista">Lista de precios (opcional)</label>
+        <textarea id="lista" name="lista" rows="5" style="font:inherit;padding:.7rem;border:1px solid #c9d1de;border-radius:10px" placeholder="Pegá un precio por renglón, por ejemplo:&#10;1500&#10;2.300,50&#10;Alfajor 900"></textarea>
+        <small>Si pegás una lista, te devolvemos todos los precios actualizados para copiar.</small></div>
+    </form>
+    <div class="panel resultado" aria-live="polite">
+      <h2>Precio actualizado</h2>
+      <div class="grande" id="r_nuevo">—</div>
+      <p class="grande-sub" id="r_sub">—</p>
+      <div class="filas">
+        <div class="fila"><span>Inflación acumulada</span><span id="r_acum">—</span></div>
+        <div class="fila"><span>Aumento en pesos</span><span id="r_dif">—</span></div>
+      </div>
+      <div id="r_lista_caja" hidden>
+        <div class="aviso" style="white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace" id="r_lista"></div>
+        <div class="botones"><button class="btn" type="button" id="copiar">Copiar lista</button></div>
+      </div>
+      <div class="botones"><button class="btn sec" type="button" id="compartir">Copiar link con este cálculo</button></div>
+    </div>
+  </div>
+  <article class="texto">
+    <h2>Cómo se calcula</h2>
+    <p>Si tenés un porcentaje mensual, lo acumulamos mes a mes. Si ya tenés el porcentaje acumulado, lo aplicamos directo.</p>
+    <p class="formula">Precio nuevo = precio viejo × (1 + inflación mensual) ^ meses</p>
+    <h2>Un ejemplo</h2>
+    <p>Un servicio que cobrabas $25.000 hace 6 meses, con una inflación del 3 % mensual, hoy debería valer unos $29.850 para mantener su valor. El aumento acumulado es del 19,4 %.</p>
+<h2>Preguntas frecuentes</h2><h3>¿Por qué no alcanza con sumar el porcentaje de cada mes?</h3><p>Porque la inflación es compuesta: cada mes aumenta sobre el precio ya aumentado. Seis meses al 3 % no son un 18 %, son un 19,4 %.</p><h3>¿De dónde saco el dato de inflación?</h3><p>El INDEC publica todos los meses el índice de precios al consumidor (IPC). También podés usar el aumento real de tus proveedores, que muchas veces es el dato más útil para tu rubro.</p><h3>¿Tengo que trasladar toda la inflación al precio?</h3><p>No necesariamente. La calculadora te dice cuánto tendría que valer tu precio para mantener su valor; después decidís cuánto trasladar según tu competencia y tus costos.</p>
+  </article>
+  <div class="cta"><p><strong>¿Querés esto en una planilla para tu negocio?</strong>Armamos planillas de costos, precios y stock a medida, listas para usar en Excel o Google Sheets.</p>
+<a class="btn" href="https://wa.me/5492617624783?text=Hola%2C%20vengo%20de%20CalculadorasPyme%20y%20quiero%20una%20planilla%20a%20medida" target="_blank" rel="noopener">Pedir mi planilla</a></div>
+</div>
+</main>
+<footer><div class="wrap">
+  <span>CalculadorasPyme · herramientas gratis para emprendedores y pymes de Argentina</span>
+  <span>Hecho por <a href="https://pmrstudio.site" target="_blank" rel="noopener">PMR-Studio</a> · Los resultados son orientativos.</span>
+</div></footer>
+<script src="/assets/calc.js?v=1"></script>
+<script>
+
+const calcular = () => {
+  const p = CP.val('precio'), inf = CP.val('inflacion') / 100, meses = CP.val('meses'), tipo = CP.radio('tipo');
+  CP.$('meses').closest('.campo').style.display = tipo === 'mensual' ? '' : 'none';
+  const poner = (id, v) => CP.$(id).textContent = v;
+  const factor = tipo === 'mensual' ? Math.pow(1 + inf, meses || 0) : 1 + inf;
+  if (!isFinite(factor) || factor <= 0) { ['r_nuevo','r_acum','r_dif'].forEach(i => poner(i, '—')); return; }
+  poner('r_acum', CP.pct((factor - 1) * 100));
+  if (p > 0) { poner('r_nuevo', CP.pesos(p * factor)); poner('r_dif', CP.pesos(p * (factor - 1))); poner('r_sub', 'Antes: ' + CP.pesos(p)); }
+  else { poner('r_nuevo', '—'); poner('r_dif', '—'); poner('r_sub', 'Cargá un precio'); }
+  const lineas = CP.$('lista').value.split('\n').map(l => l.trim()).filter(Boolean);
+  CP.$('r_lista_caja').hidden = lineas.length === 0;
+  CP.$('r_lista').textContent = lineas.map(l => {
+    const m = l.match(/(-?[\d.,]+)\s*$/);
+    if (!m) return l + '  →  (sin precio)';
+    const v = CP.num(m[1]);
+    const nombre = l.slice(0, m.index).trim();
+    return (nombre ? nombre + ': ' : '') + CP.pesos(v * factor).replace(/\s/g, ' ');
+  }).join('\n');
+};
+CP.enlazar(CP.$('f'), calcular);
+CP.$('copiar').addEventListener('click', async (e) => {
+  try { await navigator.clipboard.writeText(CP.$('r_lista').textContent); e.target.textContent = '¡Copiada!'; setTimeout(() => e.target.textContent = 'Copiar lista', 1500); } catch (err) {}
+});
+
+CP.compartir(CP.$('compartir'));
+</script>
+</body>
+</html>
