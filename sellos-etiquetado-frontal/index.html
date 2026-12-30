@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de sellos del etiquetado frontal (Ley 27.642) | CalculadorasPyme</title>
+<meta name="description" content="Cargá la tabla nutricional de tu producto y mirá qué sellos de advertencia le corresponden: azúcares, grasas, sodio y calorías, con los límites vigentes del Decreto 151/2022.">
+<link rel="canonical" href="https://calculadoraspyme.com/sellos-etiquetado-frontal/">
+<meta property="og:title" content="Calculadora de sellos del etiquetado frontal (Ley 27.642) | CalculadorasPyme">
+<meta property="og:description" content="Cargá la tabla nutricional de tu producto y mirá qué sellos de advertencia le corresponden: azúcares, grasas, sodio y calorías, con los límites vigentes del Decreto 151/2022.">
+<meta property="og:url" content="https://calculadoraspyme.com/sellos-etiquetado-frontal/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg width='30' height='30' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'><rect width='64' height='64' rx='14' fill='%231d4ed8'/><rect x='16' y='13' width='32' height='38' rx='5' fill='%23fff'/><rect x='21' y='18' width='22' height='8' rx='2' fill='%23f97316'/><g fill='%231d4ed8'><circle cx='24' cy='33' r='2.6'/><circle cx='32' cy='33' r='2.6'/><circle cx='40' cy='33' r='2.6'/><circle cx='24' cy='42' r='2.6'/><circle cx='32' cy='42' r='2.6'/><circle cx='40' cy='42' r='2.6'/></g></svg>">
+<link rel="stylesheet" href="/assets/estilo.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de sellos del etiquetado frontal", "url": "https://calculadoraspyme.com/sellos-etiquetado-frontal/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "es-AR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ARS"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué productos tienen que llevar sellos?", "acceptedAnswer": {"@type": "Answer", "text": "Los alimentos y bebidas analcohólicas envasados a los que se les agregó azúcar, grasas o sodio, cuando alcanzan los límites del Decreto 151/2022. Quedan afuera, entre otros, los alimentos para propósitos médicos específicos, los suplementos dietarios y las fórmulas para lactantes."}}, {"@type": "Question", "name": "¿Qué etapa rige hoy?", "acceptedAnswer": {"@type": "Answer", "text": "La segunda etapa, con los límites más exigentes. Su plazo vencía a los 18 meses de la entrada en vigencia de la ley, y a los 24 meses para las pymes."}}, {"@type": "Question", "name": "¿Cuándo corresponde el sello de exceso en calorías?", "acceptedAnswer": {"@type": "Answer", "text": "Cuando el producto alcanza el límite de calorías y además lleva al menos un sello de azúcares, grasas totales o grasas saturadas. Un sello de sodio solo no alcanza."}}, {"@type": "Question", "name": "¿Esta calculadora reemplaza la revisión de un profesional?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es una orientación con los valores que cargás. El rotulado final lo valida un profesional, y los valores nutricionales tienen que salir de un análisis o de una fuente confiable."}}]}]}</script>
+<style>
+  .campo[hidden] { display: none; }
+  .chequeos { display: grid; gap: .45rem; }
+  .chequeos label { font-weight: 500; display: flex; gap: .5rem; align-items: flex-start; font-size: .93rem; }
+  .chequeos input { accent-color: var(--azul); margin-top: .3rem; }
+  .doble { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .sellos { display: flex; flex-wrap: wrap; gap: .6rem; margin: .4rem 0 1rem; min-height: 1px; }
+  .sellos svg { width: 92px; height: 92px; }
+  .leyenda { background: #000; color: #fff; font-weight: 800; font-size: .8rem; text-transform: uppercase; padding: .35rem .6rem; border: 2px solid #fff; border-radius: 4px; margin: 0 .4rem .5rem 0; display: inline-block; }
+  .fila.si span:last-child { color: #fecaca; font-weight: 700; }
+  .fila.no span:last-child { color: #bbf7d0; }
+  .tabla { overflow-x: auto; }
+  .tabla table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--borde); border-radius: 12px; font-size: .9rem; }
+  .tabla th { background: var(--cielo); text-align: left; padding: .6rem; }
+  .tabla td { padding: .55rem .6rem; border-top: 1px solid var(--borde); vertical-align: top; }
+  @media (max-width: 480px) { .doble { grid-template-columns: 1fr; } }
+  @media print {
+    header.top, .hero .bajada, form.panel, .texto, .cta, footer, .botones { display: none !important; }
+    .calc { grid-template-columns: 1fr; }
+    .resultado { background: #fff; color: #000; border: 1px solid #000; position: static; }
+    .resultado h2, .grande-sub, .fila span:first-child, .fila.si span:last-child, .fila.no span:last-child { color: #000; }
+    .aviso { background: #fff; color: #000; border: 1px solid #000; }
+  }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4ed8"/><rect x="16" y="13" width="32" height="38" rx="5" fill="#fff"/><rect x="21" y="18" width="22" height="8" rx="2" fill="#f97316"/><g fill="#1d4ed8"><circle cx="24" cy="33" r="2.6"/><circle cx="32" cy="33" r="2.6"/><circle cx="40" cy="33" r="2.6"/><circle cx="24" cy="42" r="2.6"/><circle cx="32" cy="42" r="2.6"/><circle cx="40" cy="42" r="2.6"/></g></svg><span>Calculadoras<b>Pyme</b></span></a>
+  <nav><a href="/precio-de-venta/">Precio de venta</a><a href="/cuanto-cobrar-por-hora/">Por hora</a><a href="/actualizar-precios-por-inflacion/">Inflación</a><a href="/comisiones-de-cobro/">Comisiones</a><a href="/categoria-monotributo/">Monotributo</a><a href="/sellos-etiquetado-frontal/">Sellos</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div class="migas"><a href="/">Inicio</a> › Calculadora de sellos del etiquetado frontal</div>
+  <h1>Calculadora de sellos del etiquetado frontal</h1>
+  <p class="bajada">Cargá la tabla nutricional de tu producto y te decimos qué sellos de advertencia le corresponden según la Ley 27.642, con el motivo de cada uno.</p>
+</div></section>
+<div class="wrap">
+  <div class="calc">
+    <form class="panel" id="f" novalidate>
+      <h2>Tu producto</h2>
+      <div class="campo"><label>¿Qué es?</label><div class="opciones">
+        <label><input type="radio" name="tipo" value="solido" checked> Alimento</label>
+        <label><input type="radio" name="tipo" value="liquido"> Bebida sin alcohol</label></div></div>
+      <div class="campo"><label>¿Cómo tenés los valores?</label><div class="opciones">
+        <label><input type="radio" name="base" value="100" checked> <span id="lbl100">Cada 100 g</span></label>
+        <label><input type="radio" name="base" value="porcion"> Por porción</label></div></div>
+      <div class="campo" id="campoPorcion" hidden><label for="porcion">Tamaño de la porción</label><div class="entrada"><input id="porcion" name="porcion" inputmode="decimal" value="30" autocomplete="off"><span class="u">g</span></div><small>El que figura en la tabla nutricional.</small></div>
+      <div class="campo"><label for="energia">Valor energético</label><div class="entrada"><input id="energia" name="energia" inputmode="decimal" value="450" autocomplete="off"><span>kcal</span></div></div>
+      <div class="campo"><label for="azucares">Azúcares añadidos</label><div class="entrada"><input id="azucares" name="azucares" inputmode="decimal" value="25" autocomplete="off"><span>g</span></div><small>Solo los agregados (azúcar, miel, jarabes, jugos concentrados), no los que el ingrediente trae de por sí.</small></div>
+      <div class="doble">
+        <div class="campo"><label for="grasas">Grasas totales</label><div class="entrada"><input id="grasas" name="grasas" inputmode="decimal" value="18" autocomplete="off"><span>g</span></div></div>
+        <div class="campo"><label for="saturadas">Grasas saturadas</label><div class="entrada"><input id="saturadas" name="saturadas" inputmode="decimal" value="8" autocomplete="off"><span>g</span></div></div>
+      </div>
+      <div class="campo"><label for="sodio">Sodio</label><div class="entrada"><input id="sodio" name="sodio" inputmode="decimal" value="250" autocomplete="off"><span>mg</span></div></div>
+      <div class="campo"><label>¿Qué le agregás en la receta?</label><div class="chequeos">
+        <label><input type="checkbox" name="ag_azucar" checked> Azúcar (o miel, jarabes, jugos concentrados)</label>
+        <label><input type="checkbox" name="ag_grasa" checked> Grasas o aceites</label>
+        <label><input type="checkbox" name="ag_sodio" checked> Sal o ingredientes con sodio</label></div>
+        <small>Si no le agregás ninguno, el producto no lleva sellos.</small></div>
+      <div class="campo"><label>¿Entre los ingredientes hay…?</label><div class="chequeos">
+        <label><input type="checkbox" name="edulcorantes"> Edulcorantes</label>
+        <label><input type="checkbox" name="cafeina"> Cafeína (también de extractos o infusiones)</label></div></div>
+      <div class="campo"><label for="exento">¿Es alguno de estos productos?</label><div class="entrada"><select id="exento" name="exento">
+        <option value="">No, ninguno</option>
+        <option value="azucar">Azúcar común</option>
+        <option value="aceite">Aceite vegetal</option>
+        <option value="frutos_secos">Frutos secos</option>
+        <option value="sal">Sal común de mesa</option></select></div></div>
+    </form>
+    <div class="panel resultado" aria-live="polite">
+      <h2>Sellos que corresponden</h2>
+      <div class="grande" id="r_total">—</div>
+      <p class="grande-sub" id="r_sub">—</p>
+      <div class="sellos" id="r_sellos" aria-label="Vista de referencia de los sellos"></div>
+      <div id="r_leyendas"></div>
+      <div class="filas" id="r_filas"></div>
+      <div class="aviso" id="r_aviso">Orientativo: el rotulado final lo valida un profesional y no reemplaza un análisis de laboratorio.</div>
+      <div class="botones">
+        <button class="btn sec" type="button" id="compartir">Copiar link con este cálculo</button>
+        <button class="btn sec" type="button" id="imprimir">Imprimir o guardar en PDF</button>
+      </div>
+    </div>
+  </div>
+  <article class="texto">
+    <h2>Límites que usa la calculadora</h2>
+    <p>Son los de la Tabla 1 del <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/360000-364999/362577/norma.htm" target="_blank" rel="noopener">Decreto 151/2022</a> (Anexo I, artículo 6), que reglamenta la Ley 27.642 y está incorporada al Código Alimentario Argentino (artículo 226) por la <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/370000-374999/371965/norma.htm" target="_blank" rel="noopener">Resolución Conjunta 7/2022</a>. Rige la segunda etapa; la primera queda como referencia.</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Sello</th><th>Segunda etapa (vigente)</th><th>Primera etapa</th></tr></thead>
+      <tbody>
+        <tr><td><b>Exceso en azúcares</b></td><td>10 % o más de la energía total viene de azúcares añadidos</td><td>20 %</td></tr>
+        <tr><td><b>Exceso en grasas totales</b></td><td>30 % o más de la energía total viene de grasas</td><td>35 %</td></tr>
+        <tr><td><b>Exceso en grasas saturadas</b></td><td>10 % o más de la energía total viene de grasas saturadas</td><td>12 %</td></tr>
+        <tr><td><b>Exceso en sodio</b></td><td>1 mg o más por cada kcal, o 300 mg o más cada 100 g. Bebidas sin aporte energético: 40 mg o más cada 100 ml</td><td>5 mg por kcal o 600 mg cada 100 g; bebidas sin energía: 40 mg cada 100 ml</td></tr>
+        <tr><td><b>Exceso en calorías</b></td><td>275 kcal o más cada 100 g (bebidas: 25 kcal cada 100 ml), solo si además lleva un sello de azúcares o grasas</td><td>300 kcal cada 100 g (bebidas: 50 kcal cada 100 ml)</td></tr>
+        <tr><td><b>Leyendas precautorias</b></td><td colspan="2">Cuando hay edulcorantes o cafeína entre los ingredientes, sin importar la cantidad</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Cómo se calcula</h2>
+    <p>Todo se lleva a 100 g (o 100 ml en bebidas) del producto listo para consumir. Para los porcentajes de energía se usan los factores del <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/405000-409999/407673/norma.htm" target="_blank" rel="noopener">Manual de Aplicación de ANMAT</a>: 4 kcal por gramo de azúcar y 9 kcal por gramo de grasa.</p>
+    <p class="formula">% de azúcares = azúcares añadidos × 4 × 100 ÷ kcal<br>% de grasas = grasas × 9 × 100 ÷ kcal<br>sodio por kcal = mg de sodio ÷ kcal</p>
+    <p>El decreto dice que el sello corresponde cuando el valor es <b>igual o mayor</b> al límite, y así lo calcula esta página. El manual de ANMAT habla de valores que lo <i>superan</i>: si estás justo en el límite, consultalo con un profesional.</p>
+<h2>Preguntas frecuentes</h2><h3>¿Qué productos tienen que llevar sellos?</h3><p>Los alimentos y bebidas analcohólicas envasados a los que se les agregó azúcar, grasas o sodio, cuando alcanzan los límites del Decreto 151/2022. Quedan afuera, entre otros, los alimentos para propósitos médicos específicos, los suplementos dietarios y las fórmulas para lactantes.</p><h3>¿Qué etapa rige hoy?</h3><p>La segunda etapa, con los límites más exigentes. Su plazo vencía a los 18 meses de la entrada en vigencia de la ley, y a los 24 meses para las pymes.</p><h3>¿Cuándo corresponde el sello de exceso en calorías?</h3><p>Cuando el producto alcanza el límite de calorías y además lleva al menos un sello de azúcares, grasas totales o grasas saturadas. Un sello de sodio solo no alcanza.</p><h3>¿Esta calculadora reemplaza la revisión de un profesional?</h3><p>No. Es una orientación con los valores que cargás. El rotulado final lo valida un profesional, y los valores nutricionales tienen que salir de un análisis o de una fuente confiable.</p>
+    <p style="font-size:.9rem;color:var(--gris)">Los sellos que muestra esta página son una referencia visual, no el arte oficial: el diseño, el tamaño y el texto de los sellos y de las leyendas están en el Anexo II (normativa gráfica) de la Resolución Conjunta 7/2022. Confirmá siempre los valores en las normas oficiales y en el sitio de <a href="https://www.argentina.gob.ar/anmat/regulados/alimentos/sifega/preguntas-frecuentes-sistema-de-sellos-y-advertencias-nutricionales" target="_blank" rel="noopener">ANMAT</a>.</p>
+  </article>
+  <div class="cta"><p><strong>¿Querés que revisemos el rotulado de tu producto?</strong>Revisamos la tabla nutricional, los sellos y las leyendas antes de que mandes a imprimir las etiquetas.</p>
+<a class="btn" href="https://wa.me/5492617624783?text=Hola%2C%20vengo%20de%20CalculadorasPyme%20y%20quiero%20revisar%20el%20rotulado%20de%20un%20producto" target="_blank" rel="noopener">Pedir una revisión</a></div>
+</div>
+</main>
+<footer><div class="wrap">
+  <span>CalculadorasPyme · herramientas gratis para emprendedores y pymes de Argentina</span>
+  <span>Hecho por <a href="https://pmrstudio.site" target="_blank" rel="noopener">PMR-Studio</a> · Los resultados son orientativos.</span>
+</div></footer>
+<script src="/assets/calc.js?v=1"></script>
+<script src="/assets/sellos.js?v=1"></script>
+<script>
+// Octógono negro de referencia (no es el arte oficial).
+function octogono(texto) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 100 100');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', texto);
+  const pol = document.createElementNS(ns, 'polygon');
+  pol.setAttribute('points', '30,2 70,2 98,30 98,70 70,98 30,98 2,70 2,30');
+  pol.setAttribute('fill', '#000'); pol.setAttribute('stroke', '#fff'); pol.setAttribute('stroke-width', '3');
+  svg.appendChild(pol);
+  // "EXCESO EN" arriba y el nutriente abajo, una palabra por renglón para que entre en el octógono.
+  const lineas = ['EXCESO EN', ...texto.replace('EXCESO EN ', '').split(' ')];
+  const alto = 13, y0 = 50 - ((lineas.length - 1) * alto) / 2 + 4;
+  lineas.map((t, i) => [t, y0 + i * alto, i === 0 ? 10 : 11.5]).forEach(([t, y, size]) => {
+    const el = document.createElementNS(ns, 'text');
+    el.setAttribute('x', '50'); el.setAttribute('y', y); el.setAttribute('text-anchor', 'middle');
+    el.setAttribute('fill', '#fff'); el.setAttribute('font-size', size); el.setAttribute('font-weight', '800');
+    el.setAttribute('font-family', 'Arial, sans-serif');
+    el.textContent = t; svg.appendChild(el);
+  });
+  return svg;
+}
+
+function fila(etiqueta, valor, clase) {
+  const d = document.createElement('div');
+  d.className = 'fila' + (clase ? ' ' + clase : '');
+  const a = document.createElement('span'); a.textContent = etiqueta;
+  const b = document.createElement('span'); b.textContent = valor;
+  d.append(a, b); return d;
+}
+
+const campoPorcion = CP.$('campoPorcion');
+
+CP.enlazar(CP.$('f'), () => {
+  const liquido = CP.radio('tipo') === 'liquido';
+  const porPorcion = CP.radio('base') === 'porcion';
+  const unidad = liquido ? 'ml' : 'g';
+  CP.$('lbl100').textContent = 'Cada 100 ' + unidad;
+  document.querySelectorAll('#campoPorcion .u').forEach((s) => (s.textContent = unidad));
+  campoPorcion.hidden = !porPorcion;
+
+  let valores = { energia: CP.val('energia'), azucaresAnadidos: CP.val('azucares'), grasasTotales: CP.val('grasas'),
+    grasasSaturadas: CP.val('saturadas'), sodio: CP.val('sodio') };
+  const total = CP.$('r_total'), sub = CP.$('r_sub'), sellos = CP.$('r_sellos'), filas = CP.$('r_filas'),
+    leyendas = CP.$('r_leyendas'), aviso = CP.$('r_aviso');
+  sellos.replaceChildren(); filas.replaceChildren(); leyendas.replaceChildren();
+  aviso.className = 'aviso';
+  aviso.textContent = 'Orientativo: el rotulado final lo valida un profesional y no reemplaza un análisis de laboratorio.';
+
+  if (porPorcion) {
+    const convertidos = SELLOS.a100(valores, CP.val('porcion'));
+    if (!convertidos) { total.textContent = '—'; sub.textContent = 'Cargá el tamaño de la porción'; return; }
+    valores = convertidos;
+  }
+  for (const k of Object.keys(valores)) if (isNaN(valores[k])) valores[k] = null;
+
+  const f = CP.$('f');
+  const r = SELLOS.calcular(Object.assign({}, valores, {
+    liquido,
+    agregados: { azucar: f.ag_azucar.checked, grasa: f.ag_grasa.checked, sodio: f.ag_sodio.checked },
+    edulcorantes: f.edulcorantes.checked, cafeina: f.cafeina.checked,
+    exento: f.exento.value
+  }));
+
+  r.leyendas.forEach((l) => { const p = document.createElement('div'); p.className = 'leyenda'; p.textContent = l.texto; leyendas.appendChild(p); });
+
+  if (r.alcance !== 'aplica') {
+    total.textContent = r.alcance === 'faltan_datos' ? '—' : 'Sin sellos';
+    sub.textContent = r.notas.join(' ');
+    return;
+  }
+
+  const n = r.sellos.length;
+  total.textContent = n === 0 ? 'Sin sellos' : n === 1 ? '1 sello' : n + ' sellos';
+  sub.textContent = r.etapa + ' · valores cada ' + r.unidad;
+  r.sellos.forEach((s) => sellos.appendChild(octogono(s.sello)));
+
+  r.detalle.forEach((d) => {
+    let valor;
+    if (d.clave === 'sodio') valor = d.texto;
+    else if (d.clave === 'calorias') valor = (d.valor === null ? '—' : CP.nro(d.valor)) + ' ' + d.texto + ' (límite ' + d.limite + ')';
+    else if (d.valor === null) valor = valores.energia === 0 ? 'no se calcula sin energía' : 'sin dato';
+    else valor = CP.pct(d.valor) + ' (límite ' + d.limite + ' %)';
+    filas.appendChild(fila((d.excede ? '⚠ ' : '✓ ') + d.sello.replace('EXCESO EN ', 'Exceso en ').toLowerCase().replace(/^\S/, (c) => c.toUpperCase()), valor, d.excede ? 'si' : 'no'));
+  });
+  if (r.notas.length) aviso.textContent = r.notas.join(' ') + ' ' + aviso.textContent;
+});
+
+CP.compartir(CP.$('compartir'));
+CP.$('imprimir').addEventListener('click', () => window.print());
+</script>
+</body>
+</html>
