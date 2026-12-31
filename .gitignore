@@ -1,2 +1,6 @@
-# App aparte (diagnóstico de IA de PMR-Studio): vive solo en el servidor y se publica desde su propio repo.
+# Viven solo en el servidor (Hostinger), fuera del repo: un pull no toca archivos que el repo no sigue.
+# diagnostico/: app aparte (diagnóstico de IA de PMR-Studio), se publica desde su propio repo.
+# pack-de-planillas/ y og/: página del pack e imágenes para redes, cargadas a mano en el servidor.
 diagnostico/
+pack-de-planillas/
+og/
